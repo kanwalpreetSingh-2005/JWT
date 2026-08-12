@@ -1,24 +1,85 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import {
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
+
+import Login from "./pages/Login";
+import Analytics from "./pages/Analytics";
+import Calender from "./pages/Calender";
+import Compose from "./pages/Compose";
+
+import ProtectedRoute from "./component/ProtectedRoute";
+import RoleRoute from "./component/RoleRoute";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+
+      {/* Public Login Page */}
+      <Route
+        path="/"
+        element={<Login />}
+      />
+
+      {/* Protected Dashboard */}
+      <Route
+        path="/analytics"
+        element={
+          <ProtectedRoute>
+            <Analytics />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Protected Calendar */}
+      <Route
+        path="/calendar"
+        element={
+          <ProtectedRoute>
+            <Calender />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Protected Compose */}
+      <Route
+        path="/compose"
+        element={
+          <ProtectedRoute>
+            <Compose />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Admin Only */}
+      <Route
+        path="/admin"
+        element={
+          <RoleRoute role="admin">
+            <div style={{ padding: "30px" }}>
+              <h1>Admin Panel</h1>
+              <p>
+                Only admin users can access this page.
+              </p>
+            </div>
+          </RoleRoute>
+        }
+      />
+
+      {/* Any unknown URL */}
+      <Route
+        path="*"
+        element={
+          <Navigate
+            to="/"
+            replace
+          />
+        }
+      />
+
+    </Routes>
   );
 }
 
